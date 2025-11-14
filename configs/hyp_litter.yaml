@@ -1,0 +1,41 @@
+# Custom hyperparameters for litter dataset (59 classes)
+# Compatible with Ultralytics YOLOv8/v11
+
+# Learning rate & optimizer
+lr0: 0.001           # initial learning rate
+lrf: 0.01            # final OneCycleLR LR
+momentum: 0.937
+weight_decay: 0.0005
+warmup_epochs: 3.0
+warmup_momentum: 0.8
+warmup_bias_lr: 0.05
+
+# Loss weights (YOLOv8+ uses box, cls, dfl)
+box: 7.0             # increase box loss weight for small objects
+cls: 2.0             # class loss weight for long-tail data
+dfl: 1.5             # distribution focal loss weight
+
+# Color augmentation (HSV)
+hsv_h: 0.015         # hue jitter
+hsv_s: 0.7           # saturation jitter
+hsv_v: 0.4           # value (brightness) jitter
+
+# Geometric augmentation
+degrees: 10.0        # rotation degrees
+translate: 0.1       # translation fraction
+scale: 0.5           # scaling factor
+shear: 0.15          # shear degrees
+perspective: 0.0005  # perspective transform
+flipud: 0.1          # vertical flip probability
+fliplr: 0.5          # horizontal flip probability
+
+# Mix augmentation
+mosaic: 1.0          # mosaic augmentation (Ultralytics auto-closes last 10 epochs)
+mixup: 0.15          # mixup augmentation
+copy_paste: 0.0      # copy-paste (handled via dedicated script)
+
+# Other augmentation
+erasing: 0.2         # random erasing probability
+
+# Training config
+close_mosaic: 10     # disable mosaic in last N epochs
